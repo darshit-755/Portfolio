@@ -1,42 +1,40 @@
 import React from "react"
 import { motion } from "framer-motion"
-import { FaGithub, FaLinkedinIn } from "react-icons/fa6"
-import { HiOutlineMail } from "react-icons/hi"
+import { Mail, ArrowRight } from "lucide-react"
 
 export function ContactSection() {
   return (
-    <section id="contact" className="py-24 bg-[#0d0d0d]">
-      <div className="max-w-5xl mx-auto px-6">
+    <section id="contact" className="py-24 bg-[#161922]/30 border-t border-[#27272a] relative overflow-hidden">
+      {/* Background glow */}
+      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2 w-[600px] h-[600px] bg-[#2dd4a8]/10 rounded-full blur-[100px] -z-10 pointer-events-none" />
+
+      <div className="max-w-4xl mx-auto px-6 text-center">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
         >
-          <p className="font-mono text-sm text-[#e8734a] mb-3">Contact</p>
-          <h2 className="text-3xl md:text-4xl font-heading font-bold mb-6">Get in touch</h2>
-          <p className="text-[#888] text-lg max-w-lg leading-relaxed mb-10">
-            Looking for full-time opportunities as a Full Stack Developer.
-            Got a role or a project? Let's talk.
+          <div className="inline-flex items-center justify-center p-4 rounded-2xl bg-[#2dd4a8]/10 text-[#2dd4a8] mb-8 border border-[#2dd4a8]/20 shadow-[0_0_30px_rgba(45,212,168,0.15)]">
+            <Mail size={32} />
+          </div>
+
+          <h2 className="text-4xl md:text-5xl font-bold font-heading text-[#e4e4e7] mb-6">
+            Let's build together.
+          </h2>
+          
+          <p className="text-[#a1a1aa] text-lg leading-relaxed mb-10 max-w-2xl mx-auto">
+            I'm currently looking for full-time opportunities as a Full Stack Developer.
+            Whether you have a role in mind, a project to discuss, or just want to say hi, 
+            my inbox is always open.
           </p>
 
           <a
             href="mailto:darshit.parmar755@gmail.com"
-            className="inline-block text-[#e8e6e3] text-lg md:text-xl font-medium border-b border-[#333] pb-1 hover:text-[#e8734a] hover:border-[#e8734a] transition-colors duration-300"
+            className="inline-flex items-center gap-3 px-8 py-4 bg-[#e4e4e7] text-[#0f1117] font-bold text-sm tracking-wide rounded-full hover:bg-[#2dd4a8] transition-colors group"
           >
-            darshit.parmar755@gmail.com
+            SAY HELLO
+            <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
           </a>
-
-          <div className="flex items-center gap-5 mt-10">
-            <a href="https://github.com/darshit-755" target="_blank" rel="noreferrer" className="text-[#555] hover:text-[#e8e6e3] transition-colors">
-              <FaGithub size={20} />
-            </a>
-            <a href="https://linkedin.com/in/darshitparmar" target="_blank" rel="noreferrer" className="text-[#555] hover:text-[#e8e6e3] transition-colors">
-              <FaLinkedinIn size={20} />
-            </a>
-            <a href="mailto:darshit.parmar755@gmail.com" className="text-[#555] hover:text-[#e8e6e3] transition-colors">
-              <HiOutlineMail size={22} />
-            </a>
-          </div>
         </motion.div>
       </div>
     </section>

@@ -3,64 +3,88 @@ import { motion, AnimatePresence } from "framer-motion"
 import { Menu, X } from "lucide-react"
 
 const NAV_LINKS = [
-  { name: "Work", href: "#work" },
-  { name: "Experience", href: "#experience" },
-  { name: "Skills", href: "#skills" },
-  { name: "Contact", href: "#contact" },
+  { name: "home", href: "#home" },
+  { name: "experience", href: "#experience" },
+  { name: "skills", href: "#skills" },
+  { name: "projects", href: "#projects" },
+  { name: "contact", href: "#contact" },
 ]
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false)
-  const [open, setOpen] = useState(false)
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20)
-    window.addEventListener("scroll", onScroll)
-    return () => window.removeEventListener("scroll", onScroll)
+    const handleScroll = () => setScrolled(window.scrollY > 20)
+    window.addEventListener("scroll", handleScroll)
+    return () => window.removeEventListener("scroll", handleScroll)
   }, [])
 
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-300 ${
-        scrolled ? "bg-[#0a0a0a]/95 backdrop-blur-sm border-b border-[#1e1e1e]" : ""
+    <motion.header
+      initial={{ y: -100 }}
+      animate={{ y: 0 }}
+      transition={{ duration: 0.5, ease: "easeOut" }}
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        scrolled ? "bg-[#0f1117]/90 backdrop-blur-md border-b border-[#27272a] py-4" : "bg-transparent py-6"
       }`}
     >
-      <div className="max-w-5xl mx-auto px-6 h-14 flex items-center justify-between">
-        <a href="#" className="font-mono text-sm text-[#888] hover:text-[#e8e6e3] transition-colors">
-          darshit.dev
+      <div className="max-w-6xl mx-auto px-6 flex items-center justify-between">
+        <a href="#" className="flex flex-col">
+          <span className="font-heading font-bold text-xl tracking-widest text-[#e4e4e7] uppercase leading-none">
+            Darshit
+          </span>
+          <span className="font-heading text-[13px] tracking-[0.2em] text-[#a1a1aa] uppercase mt-1">
+            Parmar
+          </span>
         </a>
 
-        <nav className="hidden md:flex items-center gap-8">
-          {NAV_LINKS.map((l) => (
-            <a key={l.name} href={l.href} className="text-[13px] text-[#888] hover:text-[#e8e6e3] transition-colors">
-              {l.name}
+        {/* Desktop Nav */}
+        <nav className="hidden md:flex items-center bg-[#161922] border border-[#27272a] rounded-full px-2 py-1.5">
+          {NAV_LINKS.map((link) => (
+            <a
+              key={link.name}
+              href={link.href}
+              className="text-[13px] font-medium tracking-wide text-[#a1a1aa] hover:text-[#2dd4a8] hover:bg-[#1c1f2e] transition-colors rounded-full px-5 py-2 lowercase"
+            >
+              {link.name}
             </a>
           ))}
         </nav>
 
-        <button className="md:hidden text-[#888]" onClick={() => setOpen(!open)} aria-label="Menu">
-          {open ? <X size={20} /> : <Menu size={20} />}
+        {/* Mobile Toggle */}
+        <button
+          className="md:hidden text-[#e4e4e7] p-2"
+          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+        >
+          {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
         </button>
       </div>
 
+      {/* Mobile Menu */}
       <AnimatePresence>
-        {open && (
-          <motion.nav
+        {mobileMenuOpen && (
+          <motion.div
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            className="md:hidden border-t border-[#1e1e1e] bg-[#0a0a0a] overflow-hidden"
+            className="md:hidden bg-[#161922] border-t border-[#27272a] overflow-hidden"
           >
-            <div className="px-6 py-5 flex flex-col gap-4">
-              {NAV_LINKS.map((l) => (
-                <a key={l.name} href={l.href} onClick={() => setOpen(false)} className="text-sm text-[#888] hover:text-[#e8e6e3] transition-colors">
-                  {l.name}
+            <div className="px-6 py-6 flex flex-col gap-4">
+              {NAV_LINKS.map((link) => (
+                <a
+                  key={link.name}
+                  href={link.href}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="text-sm font-medium text-[#a1a1aa] hover:text-[#2dd4a8] transition-colors lowercase"
+                >
+                  {link.name}
                 </a>
               ))}
             </div>
-          </motion.nav>
+          </motion.div>
         )}
       </AnimatePresence>
-    </header>
+    </motion.header>
   )
 }
