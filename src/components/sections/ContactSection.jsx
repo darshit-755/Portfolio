@@ -1,39 +1,29 @@
 import React from "react"
 import { motion } from "framer-motion"
-import { Mail, ArrowRight } from "lucide-react"
 
 export function ContactSection() {
   return (
-    <section id="contact" className="py-24 bg-[#161922]/30 border-t border-[#27272a] relative overflow-hidden">
-      {/* Background glow */}
-      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2 w-[600px] h-[600px] bg-[#2dd4a8]/10 rounded-full blur-[100px] -z-10 pointer-events-none" />
-
+    <section id="contact" className="py-32">
       <div className="max-w-4xl mx-auto px-6 text-center">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 15 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
         >
-          <div className="inline-flex items-center justify-center p-4 rounded-2xl bg-[#2dd4a8]/10 text-[#2dd4a8] mb-8 border border-[#2dd4a8]/20 shadow-[0_0_30px_rgba(45,212,168,0.15)]">
-            <Mail size={32} />
-          </div>
-
-          <h2 className="text-4xl md:text-5xl font-bold font-heading text-[#e4e4e7] mb-6">
-            Let's build together.
+          <h2 className="text-4xl md:text-5xl text-[#ededed] mb-8 font-serif">
+            Let's build something <span className="font-serif-italic text-[#888888]">great.</span>
           </h2>
           
-          <p className="text-[#a1a1aa] text-lg leading-relaxed mb-10 max-w-2xl mx-auto">
-            I'm currently looking for full-time opportunities as a Full Stack Developer.
-            Whether you have a role in mind, a project to discuss, or just want to say hi, 
-            my inbox is always open.
+          <p className="text-[#888888] text-[15px] leading-relaxed mb-12 max-w-xl mx-auto">
+            I am currently open for full-time opportunities. If you are looking for a developer 
+            who cares about the details, feel free to reach out.
           </p>
 
           <a
             href="mailto:darshit.parmar755@gmail.com"
-            className="inline-flex items-center gap-3 px-8 py-4 bg-[#e4e4e7] text-[#0f1117] font-bold text-sm tracking-wide rounded-full hover:bg-[#2dd4a8] transition-colors group"
+            className="inline-block text-[14px] font-medium text-[#ededed] border-b border-[#ededed] pb-1 hover:text-[#888888] hover:border-[#888888] transition-colors"
           >
-            SAY HELLO
-            <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
+            darshit.parmar755@gmail.com
           </a>
         </motion.div>
       </div>

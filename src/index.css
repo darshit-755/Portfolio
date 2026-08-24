@@ -1,23 +1,16 @@
 @import "tailwindcss";
 
 @theme {
-  --color-background: #0f1117;
-  --color-foreground: #e4e4e7;
+  --color-background: #0a0a0a;
+  --color-foreground: #ededed;
+  
+  --color-muted: #888888;
+  --color-muted-foreground: #666666;
 
-  --color-primary: #2dd4a8;
-  --color-primary-dark: #1a9e7e;
-
-  --color-muted: #71717a;
-  --color-muted-foreground: #a1a1aa;
-
-  --color-surface: #161922;
-  --color-surface-hover: #1c1f2e;
-
-  --color-border: #27272a;
-  --color-border-light: #2a2d3a;
+  --color-border: #222222;
 
   --font-sans: 'Inter', system-ui, sans-serif;
-  --font-heading: 'Outfit', system-ui, sans-serif;
+  --font-serif: 'Newsreader', ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
   --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
 }
 
@@ -27,24 +20,31 @@
   }
 
   body {
-    background-color: #0f1117;
-    color: #e4e4e7;
+    background-color: #0a0a0a;
+    color: #ededed;
     font-family: 'Inter', system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    line-height: 1.6;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: 'Outfit', system-ui, sans-serif;
-    letter-spacing: -0.01em;
+    font-family: 'Newsreader', ui-serif, Georgia, serif;
+    font-weight: 500;
+    letter-spacing: -0.02em;
   }
 
   ::selection {
-    background: rgba(45, 212, 168, 0.2);
-    color: #fff;
+    background: #ededed;
+    color: #0a0a0a;
   }
 
-  ::-webkit-scrollbar { width: 6px; }
-  ::-webkit-scrollbar-track { background: #0f1117; }
-  ::-webkit-scrollbar-thumb { background: #27272a; border-radius: 3px; }
-  ::-webkit-scrollbar-thumb:hover { background: #3f3f46; }
+  ::-webkit-scrollbar { width: 0px; } /* Hide scrollbar for maximum clean look */
+}
+
+/* Utilty classes for the editorial look */
+.font-serif-italic {
+  font-family: 'Newsreader', ui-serif, Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
 }
