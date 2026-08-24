@@ -1,47 +1,97 @@
 @import "tailwindcss";
 
 @theme {
-  --color-background: hsl(240 10% 4%);
-  --color-foreground: hsl(0 0% 98%);
-  
-  --color-primary: hsl(190 90% 60%); /* Cyan */
-  --color-primary-foreground: hsl(0 0% 100%);
-  
-  --color-secondary: hsl(260 90% 65%); /* Indigo/Purple */
+  --color-background: hsl(220 15% 5%);
+  --color-foreground: hsl(0 0% 95%);
+
+  --color-primary: hsl(165 80% 48%);
+  --color-primary-foreground: hsl(220 15% 5%);
+
+  --color-secondary: hsl(200 80% 55%);
   --color-secondary-foreground: hsl(0 0% 100%);
 
-  --color-muted: hsl(240 5% 26%);
-  --color-muted-foreground: hsl(240 5% 65%);
-  
-  --color-accent: hsl(240 10% 16%);
-  --color-accent-foreground: hsl(0 0% 98%);
-  
-  --color-border: hsl(240 10% 20%);
-  
-  --font-sans: 'Inter', sans-serif;
-  --font-heading: 'Outfit', sans-serif;
+  --color-muted: hsl(220 10% 25%);
+  --color-muted-foreground: hsl(220 10% 55%);
+
+  --color-accent: hsl(220 15% 10%);
+  --color-accent-foreground: hsl(0 0% 95%);
+
+  --color-border: hsl(220 10% 15%);
+  --color-surface: hsl(220 15% 8%);
+
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-heading: 'Outfit', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
 }
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
-    @apply bg-background text-foreground antialiased font-sans selection:bg-primary/30 selection:text-primary;
+    @apply bg-background text-foreground antialiased font-sans;
   }
 
   h1, h2, h3, h4, h5, h6 {
     @apply font-heading tracking-tight;
   }
+
+  ::selection {
+    background: hsl(165 80% 48% / 0.25);
+    color: hsl(0 0% 100%);
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: hsl(220 15% 5%);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: hsl(220 10% 20%);
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(220 10% 30%);
+  }
 }
 
 @layer utilities {
   .glass {
-    @apply bg-white/5 backdrop-blur-md border border-white/10;
+    background: hsl(220 15% 8% / 0.6);
+    backdrop-filter: blur(16px);
+    border: 1px solid hsl(220 10% 18% / 0.5);
   }
-  
+
   .glass-card {
-    @apply bg-accent/30 backdrop-blur-lg border border-border/50 rounded-2xl;
+    background: hsl(220 15% 8% / 0.5);
+    backdrop-filter: blur(20px);
+    border: 1px solid hsl(220 10% 18% / 0.4);
+    border-radius: 16px;
   }
-  
+
   .text-gradient {
-    @apply bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent;
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, hsl(165 80% 48%), hsl(200 80% 55%));
+  }
+
+  .section-padding {
+    @apply py-24 md:py-32;
+  }
+
+  .glow-sm {
+    box-shadow: 0 0 20px hsl(165 80% 48% / 0.15);
+  }
+
+  .glow-lg {
+    box-shadow: 0 0 40px hsl(165 80% 48% / 0.2);
+  }
+
+  .line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
   }
 }

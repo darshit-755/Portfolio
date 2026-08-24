@@ -1,44 +1,86 @@
 import React from "react"
 import { motion } from "framer-motion"
-import { Button } from "@/components/ui/Button"
-import { Mail, Send } from "lucide-react"
+import { Mail, MapPin, ArrowUpRight } from "lucide-react"
+import { FaGithub, FaLinkedinIn } from "react-icons/fa6"
 
 export function ContactSection() {
   return (
-    <section id="contact" className="py-24 relative overflow-hidden">
-      {/* Background glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-secondary/10 rounded-full blur-[100px] -z-10" />
-
-      <div className="container mx-auto px-6 max-w-4xl">
-        <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="glass-card p-8 md:p-12 text-center"
-        >
+    <section id="contact" className="section-padding relative">
+      <div className="max-w-6xl mx-auto px-6">
+        <div className="max-w-2xl">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ delay: 0.2 }}
+            transition={{ duration: 0.5 }}
           >
-            <Mail className="w-12 h-12 text-primary mx-auto mb-6" />
-            <h2 className="text-3xl md:text-5xl font-bold font-heading mb-4 text-foreground">
-              Let's build something <span className="text-gradient">together</span>
-            </h2>
-            <p className="text-muted-foreground mb-8 text-lg max-w-2xl mx-auto">
-              I'm currently looking for new opportunities. Whether you have a question, a project in mind, or just want to say hi, I'll try my best to get back to you!
+            <p className="text-xs uppercase tracking-[0.2em] text-primary font-medium mb-3">Contact</p>
+            <h2 className="text-3xl md:text-4xl font-bold font-heading mb-6">Let's work together.</h2>
+            <p className="text-muted-foreground text-lg leading-relaxed mb-10">
+              I'm actively looking for full-time opportunities as a Full Stack Developer.
+              If you're hiring or have a project in mind, I'd love to hear from you.
             </p>
-            
-            <a href="mailto:hello@example.com">
-              <Button size="lg" variant="gradient" className="gap-2 group text-lg h-14 px-8">
-                Say Hello
-                <Send className="w-5 h-5 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
-              </Button>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: 0.15 }}
+            className="space-y-4 mb-10"
+          >
+            <a
+              href="mailto:darshit.parmar755@gmail.com"
+              className="flex items-center gap-3 group text-foreground hover:text-primary transition-colors"
+            >
+              <div className="p-2.5 rounded-lg bg-accent border border-border group-hover:border-primary/40 transition-colors">
+                <Mail size={18} />
+              </div>
+              <div>
+                <p className="text-sm font-medium">darshit.parmar755@gmail.com</p>
+                <p className="text-xs text-muted-foreground">Email</p>
+              </div>
+              <ArrowUpRight size={16} className="ml-auto opacity-0 group-hover:opacity-100 transition-opacity" />
+            </a>
+
+            <div className="flex items-center gap-3 text-foreground">
+              <div className="p-2.5 rounded-lg bg-accent border border-border">
+                <MapPin size={18} />
+              </div>
+              <div>
+                <p className="text-sm font-medium">Botad, Gujarat, India</p>
+                <p className="text-xs text-muted-foreground">Location</p>
+              </div>
+            </div>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: 0.25 }}
+            className="flex items-center gap-3"
+          >
+            <a
+              href="https://github.com/darshit-755"
+              target="_blank"
+              rel="noreferrer"
+              className="flex items-center gap-2 px-4 py-2.5 rounded-lg bg-accent border border-border text-sm text-muted-foreground hover:text-foreground hover:border-primary/40 transition-all"
+            >
+              <FaGithub size={16} />
+              GitHub
+            </a>
+            <a
+              href="https://linkedin.com/in/darshitparmar"
+              target="_blank"
+              rel="noreferrer"
+              className="flex items-center gap-2 px-4 py-2.5 rounded-lg bg-accent border border-border text-sm text-muted-foreground hover:text-foreground hover:border-primary/40 transition-all"
+            >
+              <FaLinkedinIn size={16} />
+              LinkedIn
             </a>
           </motion.div>
-        </motion.div>
+        </div>
       </div>
     </section>
   )

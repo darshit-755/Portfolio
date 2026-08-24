@@ -1,71 +1,109 @@
 import React from "react"
 import { motion } from "framer-motion"
-import { Button } from "@/components/ui/Button"
-import { ArrowRight, Download } from "lucide-react"
+import { ArrowDown, Mail } from "lucide-react"
+import { FaGithub, FaLinkedinIn } from "react-icons/fa6"
 
 export function HeroSection() {
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.2,
-      },
-    },
-  }
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.6, ease: "easeOut" },
-    },
-  }
-
   return (
-    <section className="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
-      {/* Background glow effects */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-primary/20 rounded-full blur-[120px] -z-10" />
-      <div className="absolute top-1/4 right-1/4 w-[400px] h-[400px] bg-secondary/20 rounded-full blur-[100px] -z-10" />
+    <section className="relative min-h-screen flex flex-col justify-center pt-20 pb-12 overflow-hidden">
+      {/* Subtle grid background */}
+      <div className="absolute inset-0 -z-10">
+        <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.02)_1px,transparent_1px)] bg-[size:64px_64px]" />
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[500px] bg-primary/5 rounded-full blur-[120px]" />
+      </div>
 
-      <div className="container mx-auto px-6">
+      <div className="max-w-6xl mx-auto px-6 w-full">
         <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          animate="visible"
-          className="max-w-4xl mx-auto text-center"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.8 }}
+          className="max-w-3xl"
         >
-          <motion.div variants={itemVariants} className="inline-block mb-6">
-            <span className="px-4 py-2 rounded-full glass text-sm font-medium text-primary border-primary/20">
-              Available for new opportunities
+          {/* Status indicator */}
+          <motion.div
+            initial={{ opacity: 0, x: -10 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ delay: 0.3, duration: 0.5 }}
+            className="flex items-center gap-2 mb-8"
+          >
+            <span className="relative flex h-2.5 w-2.5">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-primary"></span>
             </span>
+            <span className="text-sm text-muted-foreground font-medium">Open to opportunities</span>
           </motion.div>
 
+          {/* Name and title */}
           <motion.h1
-            variants={itemVariants}
-            className="text-5xl md:text-7xl font-bold font-heading mb-6 leading-tight"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.4, duration: 0.6 }}
+            className="text-4xl md:text-6xl lg:text-7xl font-bold font-heading leading-[1.1] mb-6"
           >
-            Crafting digital experiences with <br className="hidden md:block" />
-            <span className="text-gradient">precision & passion.</span>
+            Darshit Parmar
           </motion.h1>
 
           <motion.p
-            variants={itemVariants}
-            className="text-lg md:text-xl text-muted-foreground mb-10 max-w-2xl mx-auto"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.55, duration: 0.6 }}
+            className="text-xl md:text-2xl text-muted-foreground font-light mb-6"
           >
-            I'm a full-stack developer specializing in building exceptional digital experiences. Currently, I'm focused on building accessible, human-centered products.
+            Full Stack Developer
           </motion.p>
 
-          <motion.div variants={itemVariants} className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Button variant="gradient" size="lg" className="w-full sm:w-auto group">
-              View My Work
-              <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
-            </Button>
-            <Button variant="outline" size="lg" className="w-full sm:w-auto group">
-              Download Resume
-              <Download className="ml-2 h-4 w-4 transition-transform group-hover:-translate-y-1" />
-            </Button>
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.7, duration: 0.6 }}
+            className="text-base md:text-lg text-muted-foreground/80 leading-relaxed mb-10 max-w-xl"
+          >
+            I build scalable web applications with the MERN stack — from architecting
+            REST APIs and multi-tenant systems to crafting clean, responsive interfaces.
+            Currently shipping production-grade SaaS platforms with payment integrations,
+            real-time features, and role-based access control.
+          </motion.p>
+
+          {/* CTA row */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.85, duration: 0.6 }}
+            className="flex flex-wrap items-center gap-4"
+          >
+            <a
+              href="#projects"
+              className="inline-flex items-center gap-2 px-6 py-3 bg-primary text-primary-foreground font-semibold text-sm rounded-lg hover:brightness-110 transition-all duration-300 glow-sm"
+            >
+              View Projects
+              <ArrowDown size={16} />
+            </a>
+            <a
+              href="mailto:darshit.parmar755@gmail.com"
+              className="inline-flex items-center gap-2 px-6 py-3 border border-border text-foreground font-medium text-sm rounded-lg hover:border-primary/50 hover:text-primary transition-all duration-300"
+            >
+              <Mail size={16} />
+              Get in Touch
+            </a>
+          </motion.div>
+
+          {/* Quick stats */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 1.1, duration: 0.8 }}
+            className="flex flex-wrap gap-x-10 gap-y-4 mt-16 pt-8 border-t border-border/50"
+          >
+            {[
+              { value: "100+", label: "REST APIs Built" },
+              { value: "30+", label: "Application Modules" },
+              { value: "2", label: "SaaS Products Shipped" },
+            ].map((stat) => (
+              <div key={stat.label}>
+                <div className="text-2xl font-bold text-foreground font-heading">{stat.value}</div>
+                <div className="text-xs text-muted-foreground uppercase tracking-wider mt-1">{stat.label}</div>
+              </div>
+            ))}
           </motion.div>
         </motion.div>
       </div>
