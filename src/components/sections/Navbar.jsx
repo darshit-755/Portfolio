@@ -1,99 +1,66 @@
 import React, { useState, useEffect } from "react"
 import { motion, AnimatePresence } from "framer-motion"
 import { Menu, X } from "lucide-react"
-import { FaGithub, FaLinkedinIn } from "react-icons/fa6"
 
 const NAV_LINKS = [
+  { name: "Work", href: "#work" },
   { name: "Experience", href: "#experience" },
-  { name: "Projects", href: "#projects" },
   { name: "Skills", href: "#skills" },
   { name: "Contact", href: "#contact" },
 ]
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false)
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const [open, setOpen] = useState(false)
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 20)
-    window.addEventListener("scroll", handleScroll)
-    return () => window.removeEventListener("scroll", handleScroll)
+    const onScroll = () => setScrolled(window.scrollY > 20)
+    window.addEventListener("scroll", onScroll)
+    return () => window.removeEventListener("scroll", onScroll)
   }, [])
 
   return (
-    <motion.header
-      initial={{ y: -100 }}
-      animate={{ y: 0 }}
-      transition={{ duration: 0.5, ease: "easeOut" }}
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-        scrolled ? "glass py-3" : "bg-transparent py-5"
+    <header
+      className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-300 ${
+        scrolled ? "bg-[#0a0a0a]/95 backdrop-blur-sm border-b border-[#1e1e1e]" : ""
       }`}
     >
-      <div className="max-w-6xl mx-auto px-6 flex items-center justify-between">
-        <a href="#" className="font-heading font-bold text-lg tracking-tight text-foreground hover:text-primary transition-colors">
-          darshit<span className="text-primary">.</span>
+      <div className="max-w-5xl mx-auto px-6 h-14 flex items-center justify-between">
+        <a href="#" className="font-mono text-sm text-[#888] hover:text-[#e8e6e3] transition-colors">
+          darshit.dev
         </a>
 
         <nav className="hidden md:flex items-center gap-8">
-          {NAV_LINKS.map((link) => (
-            <a
-              key={link.name}
-              href={link.href}
-              className="text-[13px] font-medium uppercase tracking-widest text-muted-foreground hover:text-primary transition-colors duration-300"
-            >
-              {link.name}
+          {NAV_LINKS.map((l) => (
+            <a key={l.name} href={l.href} className="text-[13px] text-[#888] hover:text-[#e8e6e3] transition-colors">
+              {l.name}
             </a>
           ))}
-          <div className="flex items-center gap-3 ml-2 pl-6 border-l border-border">
-            <a href="https://github.com/darshit-755" target="_blank" rel="noreferrer" className="text-muted-foreground hover:text-foreground transition-colors">
-              <FaGithub size={17} />
-            </a>
-            <a href="https://linkedin.com/in/darshitparmar" target="_blank" rel="noreferrer" className="text-muted-foreground hover:text-foreground transition-colors">
-              <FaLinkedinIn size={17} />
-            </a>
-          </div>
         </nav>
 
-        <button
-          className="md:hidden text-foreground"
-          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          aria-label="Toggle menu"
-        >
-          {mobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
+        <button className="md:hidden text-[#888]" onClick={() => setOpen(!open)} aria-label="Menu">
+          {open ? <X size={20} /> : <Menu size={20} />}
         </button>
       </div>
 
       <AnimatePresence>
-        {mobileMenuOpen && (
-          <motion.div
+        {open && (
+          <motion.nav
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            className="md:hidden glass border-t border-border/50 overflow-hidden"
+            className="md:hidden border-t border-[#1e1e1e] bg-[#0a0a0a] overflow-hidden"
           >
-            <div className="max-w-6xl mx-auto px-6 py-6 flex flex-col gap-5">
-              {NAV_LINKS.map((link) => (
-                <a
-                  key={link.name}
-                  href={link.href}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="text-sm font-medium uppercase tracking-widest text-muted-foreground hover:text-primary transition-colors"
-                >
-                  {link.name}
+            <div className="px-6 py-5 flex flex-col gap-4">
+              {NAV_LINKS.map((l) => (
+                <a key={l.name} href={l.href} onClick={() => setOpen(false)} className="text-sm text-[#888] hover:text-[#e8e6e3] transition-colors">
+                  {l.name}
                 </a>
               ))}
-              <div className="flex items-center gap-4 pt-4 border-t border-border/50">
-                <a href="https://github.com/darshit-755" target="_blank" rel="noreferrer" className="text-muted-foreground hover:text-foreground transition-colors">
-                  <FaGithub size={20} />
-                </a>
-                <a href="https://linkedin.com/in/darshitparmar" target="_blank" rel="noreferrer" className="text-muted-foreground hover:text-foreground transition-colors">
-                  <FaLinkedinIn size={20} />
-                </a>
-              </div>
             </div>
-          </motion.div>
+          </motion.nav>
         )}
       </AnimatePresence>
-    </motion.header>
+    </header>
   )
 }

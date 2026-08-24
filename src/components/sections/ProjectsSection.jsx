@@ -1,123 +1,114 @@
 import React from "react"
 import { motion } from "framer-motion"
-import { ExternalLink } from "lucide-react"
+import { ArrowUpRight } from "lucide-react"
 import { FaGithub } from "react-icons/fa6"
 
 const projects = [
   {
+    num: "01",
     title: "ZepoManage",
-    subtitle: "Subscription Management SaaS",
-    tech: ["MERN", "Socket.io", "React Query", "Node-cron", "Razorpay", "WhatsApp API", "Recharts"],
+    type: "Subscription Management SaaS",
+    tech: "MERN · Socket.io · Razorpay · WhatsApp API · React Query · Recharts",
+    description:
+      "A multi-portal subscription platform with automated dunning, Razorpay payment webhooks, WhatsApp notifications, and role-based admin dashboards with analytics.",
+    points: [
+      "Built a cron-based engine for automated renewals, grace periods, retries, and account expirations",
+      "Integrated Razorpay webhooks for payment validation and auto-generated PDF invoices",
+      "Real-time updates via Socket.io with React Query for server-state caching",
+      "WhatsApp API integration for payment confirmations and overdue reminders",
+      "Revenue, subscription, and growth analytics dashboards with Recharts",
+    ],
     github: "https://github.com/darshit-755",
     live: null,
-    highlights: [
-      "Architected a multi-portal subscription platform for Super Admins, internal staff, and client organizations with real-time updates via Socket.io.",
-      "Designed a Node-cron-based dunning engine to automate subscription renewals, grace-period transitions, payment retries, and account expirations.",
-      "Integrated Razorpay webhooks for payment-status validation and automated PDF invoice generation.",
-      "Built role-based admin dashboards with Recharts visualizations for revenue, subscription, and user-growth analytics.",
-      "Integrated WhatsApp API for automated notifications — payment confirmations, credential delivery, and overdue reminders.",
-    ],
   },
   {
+    num: "02",
     title: "Multi-Tenant E-Learning Platform",
-    subtitle: "Academic Management System",
-    tech: ["React.js", "Node.js", "Express.js", "MongoDB", "JWT", "Google OAuth", "Tailwind CSS"],
-    github: "https://github.com/darshit-755",
-    live: "https://multi-tenant-e-learning.vercel.app",
-    highlights: [
-      "Designed a multi-tenant architecture supporting Super Admin, Tenant, Tutor, and Student roles with strict tenant-scoped data isolation.",
-      "Implemented shared API and state-management workflows across four role-specific portals for consistent academic records and notifications.",
-      "Integrated JWT and Google OAuth with middleware-enforced RBAC across all role-specific routes.",
-      "Automated academic workflows including class scheduling, attendance tracking, and scheduled email notifications.",
-      "Deployed isolated frontend and backend services using Vercel and Render with environment-specific configuration.",
+    type: "Academic Management System",
+    tech: "React.js · Node.js · Express · MongoDB · JWT · Google OAuth · Tailwind",
+    description:
+      "A multi-tenant architecture with four role-scoped portals, OAuth authentication, RBAC middleware, and automated academic workflows — deployed on Vercel + Render.",
+    points: [
+      "Tenant-scoped data isolation across Super Admin, Tenant, Tutor, and Student roles",
+      "JWT + Google OAuth with middleware-enforced RBAC on all routes",
+      "Shared API layer keeping records, schedules, and notifications consistent across portals",
+      "Automated class scheduling, attendance tracking, and email notifications",
+      "Isolated frontend/backend deployment with environment-specific configs",
     ],
+    github: "https://github.com/darshit-755",
+    live: "https://multi-tenant-e-learning-platform.vercel.app",
   },
 ]
 
 export function ProjectsSection() {
   return (
-    <section id="projects" className="section-padding relative">
-      <div className="max-w-6xl mx-auto px-6">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
+    <section id="work" className="py-24">
+      <div className="max-w-5xl mx-auto px-6">
+        <motion.p
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          className="font-mono text-sm text-[#e8734a] mb-3"
+        >
+          Projects
+        </motion.p>
+        <motion.h2
+          initial={{ opacity: 0, y: 10 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="mb-16"
+          className="text-3xl md:text-4xl font-heading font-bold mb-16"
         >
-          <p className="text-xs uppercase tracking-[0.2em] text-primary font-medium mb-3">Work</p>
-          <h2 className="text-3xl md:text-4xl font-bold font-heading">Featured Projects</h2>
-        </motion.div>
+          Things I've built
+        </motion.h2>
 
-        <div className="space-y-8">
-          {projects.map((project, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 30 }}
+        <div className="space-y-0">
+          {projects.map((project, i) => (
+            <motion.article
+              key={i}
+              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: index * 0.15 }}
+              transition={{ duration: 0.4, delay: i * 0.1 }}
+              className="border-t border-[#1e1e1e] py-10 group"
             >
-              <div className="glass-card p-6 md:p-8 group hover:border-primary/30 transition-all duration-500">
-                {/* Header */}
-                <div className="flex items-start justify-between flex-wrap gap-4 mb-6">
+              <div className="flex items-start justify-between gap-6 mb-4">
+                <div className="flex items-baseline gap-4">
+                  <span className="font-mono text-xs text-[#555]">{project.num}</span>
                   <div>
-                    <h3 className="text-xl md:text-2xl font-bold font-heading text-foreground group-hover:text-primary transition-colors duration-300">
+                    <h3 className="text-xl md:text-2xl font-heading font-bold text-[#e8e6e3] group-hover:text-[#e8734a] transition-colors duration-300">
                       {project.title}
                     </h3>
-                    <p className="text-sm text-muted-foreground mt-1">{project.subtitle}</p>
-                  </div>
-                  <div className="flex items-center gap-3">
-                    {project.github && (
-                      <a
-                        href={project.github}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors"
-                      >
-                        <FaGithub size={16} />
-                        <span className="hidden sm:inline">Source</span>
-                      </a>
-                    )}
-                    {project.live && (
-                      <a
-                        href={project.live}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="flex items-center gap-1.5 text-sm text-primary hover:text-primary/80 transition-colors"
-                      >
-                        <ExternalLink size={15} />
-                        <span className="hidden sm:inline">Live</span>
-                      </a>
-                    )}
+                    <p className="text-sm text-[#888] mt-1">{project.type}</p>
                   </div>
                 </div>
-
-                {/* Tech stack */}
-                <div className="flex flex-wrap gap-2 mb-6">
-                  {project.tech.map((tech) => (
-                    <span
-                      key={tech}
-                      className="text-[11px] font-medium px-2.5 py-1 rounded-md bg-primary/10 text-primary border border-primary/20"
-                    >
-                      {tech}
-                    </span>
-                  ))}
+                <div className="flex items-center gap-3 shrink-0 pt-1">
+                  {project.github && (
+                    <a href={project.github} target="_blank" rel="noreferrer" className="text-[#555] hover:text-[#e8e6e3] transition-colors">
+                      <FaGithub size={18} />
+                    </a>
+                  )}
+                  {project.live && (
+                    <a href={project.live} target="_blank" rel="noreferrer" className="text-[#555] hover:text-[#e8734a] transition-colors">
+                      <ArrowUpRight size={18} />
+                    </a>
+                  )}
                 </div>
-
-                {/* Highlights */}
-                <ul className="space-y-2.5">
-                  {project.highlights.map((highlight, i) => (
-                    <li key={i} className="flex items-start gap-3 text-sm text-muted-foreground leading-relaxed">
-                      <span className="text-primary mt-1.5 shrink-0">
-                        <svg width="6" height="6" viewBox="0 0 6 6" fill="currentColor"><rect width="6" height="6" rx="1" /></svg>
-                      </span>
-                      {highlight}
-                    </li>
-                  ))}
-                </ul>
               </div>
-            </motion.div>
+
+              <p className="font-mono text-xs text-[#555] mb-4">{project.tech}</p>
+
+              <p className="text-[#888] text-[15px] leading-relaxed mb-5 max-w-3xl">
+                {project.description}
+              </p>
+
+              <ul className="space-y-2 max-w-3xl">
+                {project.points.map((point, j) => (
+                  <li key={j} className="text-sm text-[#666] leading-relaxed pl-4 relative before:content-['—'] before:absolute before:left-0 before:text-[#333]">
+                    {point}
+                  </li>
+                ))}
+              </ul>
+            </motion.article>
           ))}
         </div>
       </div>
