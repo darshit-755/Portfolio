@@ -17,7 +17,7 @@ export function HeroSection() {
 
           <div className="max-w-xl">
             <p className="text-[#888888] text-[15px] leading-relaxed mb-12">
-              I'm Darshit Parmar, a full-stack developer focused on MERN architecture, 
+              I'm Darshit Parmar, a full-stack developer focused on MERN architecture,
               multi-tenant platforms, and practical API design. Based in India.
             </p>
 
