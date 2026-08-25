@@ -13,7 +13,7 @@ const projects = [
     title: "Multi-Tenant E-Learning Platform",
     description: "Designed a multi-tenant academic management system supporting Super Admin, Tenant, Tutor, and Student roles with strict data isolation. Integrated JWT/Google OAuth with middleware-enforced RBAC. Deployed via Vercel and Render.",
     tech: "React, Node.js, Express, MongoDB, Google OAuth",
-    link: "https://multi-tenant-e-learning-platform.vercel.app",
+    link: "https://elearning.darshitparmar.me/",
     linkText: "Live Site"
   },
 ]
@@ -45,7 +45,7 @@ export function ProjectsSection() {
                 <h3 className="text-xl font-serif text-[#ededed] group-hover:text-[#888888] transition-colors">{project.title}</h3>
                 <p className="font-mono text-xs text-[#666666] mt-3">{project.tech}</p>
               </div>
-              
+
               <div className="flex-1">
                 <p className="text-[14px] text-[#888888] leading-relaxed mb-6">
                   {project.description}
