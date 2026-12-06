@@ -2,15 +2,10 @@ import React from "react"
 
 export function Footer() {
   return (
-    <footer className="py-12 border-t border-[#222222]">
-      <div className="max-w-4xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-4">
-        <p className="text-[13px] text-[#666666]">
-          © {new Date().getFullYear()} Darshit Parmar.
-        </p>
-        
-        <p className="text-[13px] text-[#666666]">
-          Based in India.
-        </p>
+    <footer className="border-t border-[#e7e5e4] py-8">
+      <div className="max-w-5xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-[#78716c]">
+        <span>© {new Date().getFullYear()} Darshit Parmar</span>
+        <span>Ahmedabad, Gujarat, India</span>
       </div>
     </footer>
   )

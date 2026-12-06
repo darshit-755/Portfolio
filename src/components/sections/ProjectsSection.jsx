@@ -1,66 +1,77 @@
 import React from "react"
-import { motion } from "framer-motion"
+import { ArrowUpRight } from "lucide-react"
 
 const projects = [
   {
-    title: "ZepoManage",
-    description: "Architected a multi-portal SaaS for subscription management. Features a Node-cron dunning engine for automated renewals, Razorpay webhook integration for payment validation, and Socket.io for real-time updates across client organizations.",
-    tech: "MERN, Socket.io, React Query, Node-cron, Razorpay",
+    title: "ZepoManage – Subscription Management SaaS",
+    description:
+      "Developed Super Admin, internal staff, and client organization portals backed by 15 MongoDB models and 38 REST API endpoints. Implemented a three-phase dunning engine with Node-cron and MongoDB-backed distributed locking, Razorpay checkout with HMAC-SHA256 webhook verification, PDFKit invoices, WhatsApp notifications, and Socket.io updates.",
+    tech: "MERN · Razorpay · Socket.io · Node-cron · PDFKit",
     link: "https://github.com/darshit-755",
-    linkText: "View Code"
+    linkText: "View Code",
   },
   {
     title: "Multi-Tenant E-Learning Platform",
-    description: "Designed a multi-tenant academic management system supporting Super Admin, Tenant, Tutor, and Student roles with strict data isolation. Integrated JWT/Google OAuth with middleware-enforced RBAC. Deployed via Vercel and Render.",
-    tech: "React, Node.js, Express, MongoDB, Google OAuth",
+    description:
+      "Built four role-specific portals (Super Admin, Tenant, Tutor, Student) for batch and class management, attendance, study materials, doubt management, and tutor-student communication with tenant-level data isolation. Deployed on an Oracle Cloud VPS using Ubuntu, Nginx reverse proxy, PM2, MongoDB Atlas, custom domain, and HTTPS with Certbot.",
+    tech: "React.js · Node.js · Express.js · MongoDB · JWT",
     link: "https://elearning.darshitparmar.me/",
-    linkText: "Live Site"
+    linkText: "Live Demo",
+  },
+  {
+    title: "ZepoSuite – Multi-Module ERP Platform",
+    description:
+      "Enhanced an existing ERP platform by resolving functionality issues and developing the Inventory and Service Report modules for business operations. Implemented tenant-connected WhatsApp CRM workflows using Baileys for messaging, reminders, and inbox conversations, alongside Redis caching and IndiaMART lead retrieval and synchronization.",
+    tech: "MERN · Redis · Baileys · IndiaMART API",
+    link: null,
+    linkText: "Company Project",
   },
 ]
 
 export function ProjectsSection() {
   return (
-    <section id="projects" className="py-24">
-      <div className="max-w-4xl mx-auto px-6">
-        <motion.div
-          initial={{ opacity: 0, y: 15 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="mb-16"
-        >
-          <h2 className="text-sm font-medium text-[#888888] tracking-widest uppercase mb-2">Selected Work</h2>
-        </motion.div>
+    <section id="projects" className="py-20 border-b border-[#e7e5e4]">
+      <div className="max-w-5xl mx-auto px-6">
+        <div className="grid md:grid-cols-12 gap-8">
+          <div className="md:col-span-3">
+            <h2 className="text-xs font-mono uppercase tracking-widest text-[#78716c]">
+              Selected Work
+            </h2>
+          </div>
 
-        <div className="flex flex-col border-t border-[#222222]">
-          {projects.map((project, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.1 }}
-              className="py-12 border-b border-[#222222] flex flex-col md:flex-row gap-4 md:gap-16 group"
-            >
-              <div className="md:w-48 shrink-0">
-                <h3 className="text-xl font-serif text-[#ededed] group-hover:text-[#888888] transition-colors">{project.title}</h3>
-                <p className="font-mono text-xs text-[#666666] mt-3">{project.tech}</p>
-              </div>
+          <div className="md:col-span-9 divide-y divide-[#e7e5e4] border-t border-b border-[#e7e5e4]">
+            {projects.map((project, index) => (
+              <article key={index} className="py-10 first:pt-8 last:pb-8">
+                <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 mb-3">
+                  <h3 className="text-2xl font-serif text-[#141413]">
+                    {project.title}
+                  </h3>
+                  {project.link ? (
+                    <a
+                      href={project.link}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1 text-[13px] font-medium text-[#141413] border-b border-[#141413] pb-0.5 hover:text-[#15803d] hover:border-[#15803d] transition-colors shrink-0 w-fit"
+                    >
+                      {project.linkText} <ArrowUpRight className="w-3.5 h-3.5" />
+                    </a>
+                  ) : (
+                    <span className="text-xs font-mono text-[#78716c] shrink-0">
+                      {project.linkText}
+                    </span>
+                  )}
+                </div>
 
-              <div className="flex-1">
-                <p className="text-[14px] text-[#888888] leading-relaxed mb-6">
+                <p className="text-[14px] text-[#57534e] leading-relaxed mb-4 max-w-2xl">
                   {project.description}
                 </p>
-                <a
-                  href={project.link}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="text-[13px] font-medium text-[#ededed] border-b border-[#ededed] pb-0.5 hover:text-[#888888] hover:border-[#888888] transition-colors"
-                >
-                  {project.linkText}
-                </a>
-              </div>
-            </motion.div>
-          ))}
+
+                <p className="font-mono text-xs text-[#78716c]">
+                  {project.tech}
+                </p>
+              </article>
+            ))}
+          </div>
         </div>
       </div>
     </section>

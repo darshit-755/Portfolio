@@ -1,69 +1,68 @@
 import React from "react"
-import { motion } from "framer-motion"
 
 export function ExperienceSection() {
   return (
-    <section id="experience" className="py-24">
-      <div className="max-w-4xl mx-auto px-6">
-        <motion.div
-          initial={{ opacity: 0, y: 15 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="mb-16"
-        >
-          <h2 className="text-sm font-medium text-[#888888] tracking-widest uppercase mb-2">Experience</h2>
-        </motion.div>
+    <section id="experience" className="py-20 border-b border-[#e7e5e4]">
+      <div className="max-w-5xl mx-auto px-6">
+        <div className="grid md:grid-cols-12 gap-8">
+          <div className="md:col-span-3">
+            <h2 className="text-xs font-mono uppercase tracking-widest text-[#78716c]">
+              Experience & Education
+            </h2>
+          </div>
 
-        <div className="space-y-16">
-          {/* Job */}
-          <motion.div
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="flex flex-col md:flex-row gap-4 md:gap-16"
-          >
-            <div className="md:w-32 shrink-0">
-              <p className="font-mono text-xs text-[#666666] pt-1">2026</p>
-            </div>
-            
-            <div>
-              <h3 className="text-lg text-[#ededed] font-medium mb-1">MERN Stack Developer Intern</h3>
-              <p className="text-[#888888] text-[15px] mb-6">UMID Infotech</p>
-
-              <div className="space-y-4">
-                {[
-                  "Built and maintained MERN-based web modules in an Agile workflow across React.js, Express.js, and MongoDB.",
-                  "Contributed to a backend architecture with 100+ REST API endpoints across 30+ application modules.",
-                  "Implemented JWT authentication and RBAC — role-specific data access controls across 40+ protected routes.",
-                  "Improved frontend component reusability and responsive layouts using React.js and Tailwind CSS."
-                ].map((point, i) => (
-                  <p key={i} className="text-[14px] text-[#888888] leading-relaxed max-w-2xl">
-                    {point}
-                  </p>
-                ))}
+          <div className="md:col-span-9 divide-y divide-[#e7e5e4] border-t border-b border-[#e7e5e4]">
+            {/* ZepoteQ */}
+            <div className="py-8">
+              <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 mb-1">
+                <h3 className="text-xl font-serif text-[#141413]">MERN Stack Developer Intern</h3>
+                <span className="font-mono text-xs text-[#78716c]">July 2026 — Present</span>
               </div>
+              <p className="text-[14px] font-medium text-[#57534e] mb-4">ZepoteQ · Ahmedabad, Gujarat</p>
+              <ul className="space-y-2.5 text-[14px] text-[#57534e] leading-relaxed list-disc pl-4 max-w-2xl">
+                <li>
+                  Contribute to ZepoSuite, a multi-module ERP, improving existing workflows and developing the Inventory and Service Report modules with React.js, Node.js, Express.js, and MongoDB.
+                </li>
+                <li>
+                  Build CRM capabilities using Baileys, allowing tenants to connect their own WhatsApp accounts, exchange reminders, and handle customer conversations in an inbox; use Redis for caching and IndiaMART lead synchronization.
+                </li>
+                <li>
+                  Also contribute to ZepoManage, a subscription-management SaaS, working on subscription operations, Razorpay payment workflows, and automated customer notifications.
+                </li>
+              </ul>
             </div>
-          </motion.div>
 
-          {/* Education */}
-          <motion.div
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="flex flex-col md:flex-row gap-4 md:gap-16 pt-16 border-t border-[#222222]"
-          >
-            <div className="md:w-32 shrink-0">
-              <p className="font-mono text-xs text-[#666666] pt-1">2022 — 2026</p>
+            {/* UMID Infotech */}
+            <div className="py-8">
+              <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 mb-1">
+                <h3 className="text-xl font-serif text-[#141413]">MERN Stack Developer Intern</h3>
+                <span className="font-mono text-xs text-[#78716c]">Jan 2026 — Apr 2026</span>
+              </div>
+              <p className="text-[14px] font-medium text-[#57534e] mb-4">UMID Infotech · Remote</p>
+              <ul className="space-y-2.5 text-[14px] text-[#57534e] leading-relaxed list-disc pl-4 max-w-2xl">
+                <li>
+                  Developed a multi-tenant e-learning platform with four role-based portals (Super Admin, Tenant, Tutor, Student) and tenant-scoped data isolation.
+                </li>
+                <li>
+                  Built 70+ REST API endpoints and secured 60+ routes using JWT authentication and RBAC; integrated Google OAuth 2.0, password reset, scheduled email reminders, and reusable React components.
+                </li>
+              </ul>
             </div>
-            
-            <div>
-              <h3 className="text-lg text-[#ededed] font-medium mb-1">B.E. in Computer Engineering</h3>
-              <p className="text-[#888888] text-[15px] mb-4">Government Engineering College, Rajkot (CGPA: 7.72)</p>
-              <p className="text-[14px] text-[#888888] leading-relaxed max-w-2xl">
+
+            {/* Education */}
+            <div className="py-8">
+              <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 mb-1">
+                <h3 className="text-xl font-serif text-[#141413]">B.E. in Computer Engineering</h3>
+                <span className="font-mono text-xs text-[#78716c]">2022 — 2026</span>
+              </div>
+              <p className="text-[14px] font-medium text-[#57534e] mb-2">
+                Government Engineering College, Rajkot – GTU (CGPA: 7.72 / 10)
+              </p>
+              <p className="text-[14px] text-[#57534e] leading-relaxed max-w-2xl">
                 Coursework: Data Structures, Algorithms, Database Management, Object-Oriented Programming, Web Technologies.
               </p>
             </div>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

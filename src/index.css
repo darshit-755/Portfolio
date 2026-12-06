@@ -1,13 +1,14 @@
 @import "tailwindcss";
 
 @theme {
-  --color-background: #0a0a0a;
-  --color-foreground: #ededed;
+  --color-background: #fafaf8;
+  --color-foreground: #141413;
   
-  --color-muted: #888888;
-  --color-muted-foreground: #666666;
+  --color-muted: #57534e;
+  --color-muted-foreground: #78716c;
 
-  --color-border: #222222;
+  --color-border: #e7e5e4;
+  --color-accent: #15803d;
 
   --font-sans: 'Inter', system-ui, sans-serif;
   --font-serif: 'Newsreader', ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
@@ -20,8 +21,8 @@
   }
 
   body {
-    background-color: #0a0a0a;
-    color: #ededed;
+    background-color: #fafaf8;
+    color: #141413;
     font-family: 'Inter', system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -35,14 +36,11 @@
   }
 
   ::selection {
-    background: #ededed;
-    color: #0a0a0a;
+    background: #141413;
+    color: #fafaf8;
   }
-
-  ::-webkit-scrollbar { width: 0px; } /* Hide scrollbar for maximum clean look */
 }
 
-/* Utilty classes for the editorial look */
 .font-serif-italic {
   font-family: 'Newsreader', ui-serif, Georgia, serif;
   font-style: italic;

@@ -1,52 +1,52 @@
 import React from "react"
-import { motion } from "framer-motion"
+import { ArrowUpRight } from "lucide-react"
 
 export function HeroSection() {
   return (
-    <section id="home" className="min-h-screen pt-40 pb-20 flex flex-col justify-center">
-      <div className="max-w-4xl mx-auto px-6 w-full">
-        <motion.div
-          initial={{ opacity: 0, y: 15 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-        >
-          <h1 className="text-5xl sm:text-6xl md:text-[5rem] text-[#ededed] leading-[1.05] mb-8 font-serif">
-            Software engineer building <br className="hidden md:block" />
-            <span className="text-[#888888] font-serif-italic">dependable systems.</span>
-          </h1>
+    <section id="home" className="pt-20 pb-20 border-b border-[#e7e5e4]">
+      <div className="max-w-5xl mx-auto px-6">
+        <div className="flex items-center gap-2 text-xs font-mono text-[#57534e] mb-8">
+          <span className="inline-block w-2 h-2 rounded-full bg-[#15803d]" />
+          <span>Ahmedabad, India · Available for opportunities</span>
+        </div>
 
-          <div className="max-w-xl">
-            <p className="text-[#888888] text-[15px] leading-relaxed mb-12">
-              I'm Darshit Parmar, a full-stack developer focused on MERN architecture,
-              multi-tenant platforms, and practical API design. Based in India.
-            </p>
+        <h1 className="text-4xl sm:text-6xl md:text-[4.5rem] text-[#141413] leading-[1.06] mb-8 font-serif max-w-4xl">
+          Full stack developer building{" "}
+          <span className="text-[#57534e] font-serif-italic">dependable systems.</span>
+        </h1>
 
-            <div className="flex items-center gap-6">
-              <a
-                href="mailto:darshit.parmar755@gmail.com"
-                className="text-[13px] text-[#ededed] border-b border-[#ededed] pb-0.5 hover:text-[#888888] hover:border-[#888888] transition-colors"
-              >
-                Email
-              </a>
-              <a
-                href="https://github.com/darshit-755"
-                target="_blank"
-                rel="noreferrer"
-                className="text-[13px] text-[#888888] hover:text-[#ededed] transition-colors"
-              >
-                GitHub
-              </a>
-              <a
-                href="https://linkedin.com/in/darshitparmar"
-                target="_blank"
-                rel="noreferrer"
-                className="text-[13px] text-[#888888] hover:text-[#ededed] transition-colors"
-              >
-                LinkedIn
-              </a>
-            </div>
+        <div className="grid md:grid-cols-12 gap-8 items-end pt-4">
+          <p className="md:col-span-7 text-[#57534e] text-[15px] leading-relaxed">
+            I'm Darshit Parmar, a Full Stack MERN Developer with 8+ months of experience
+            building ERP, SaaS, and multi-tenant platforms, payment and WhatsApp
+            integrations, and deploying on Linux cloud servers.
+          </p>
+
+          <div className="md:col-span-5 flex md:justify-end items-center gap-6 text-[13px] font-medium">
+            <a
+              href="mailto:darshit.parmar755@gmail.com"
+              className="inline-flex items-center gap-1 text-[#141413] border-b border-[#141413] pb-0.5 hover:text-[#15803d] hover:border-[#15803d] transition-colors"
+            >
+              Email <ArrowUpRight className="w-3.5 h-3.5" />
+            </a>
+            <a
+              href="https://github.com/darshit-755"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1 text-[#57534e] hover:text-[#141413] transition-colors"
+            >
+              GitHub <ArrowUpRight className="w-3.5 h-3.5" />
+            </a>
+            <a
+              href="https://www.linkedin.com/in/darshit755"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1 text-[#57534e] hover:text-[#141413] transition-colors"
+            >
+              LinkedIn <ArrowUpRight className="w-3.5 h-3.5" />
+            </a>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   )
